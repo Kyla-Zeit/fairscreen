@@ -78,10 +78,6 @@ jobs:
             await page.getByRole('link', { name: 'Review' }).first().waitFor();
             await page.screenshot({ path: path.join(out, 'docs/assets/saved-sessions.png'), fullPage: false });
 
-            await page.getByRole('link', { name: 'Review' }).first().click();
-            await page.getByRole('heading', { level: 1, name: 'Practice report' }).waitFor();
-            await page.screenshot({ path: path.join(out, 'docs/assets/practice-report.png'), fullPage: false });
-
             await browser.close();
           })().catch(error => {
             console.error(error);
