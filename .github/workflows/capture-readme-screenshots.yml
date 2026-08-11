@@ -71,7 +71,7 @@ jobs:
             await page.getByRole('radio', { name: /Attempt 1: awaiting review/ }).check();
             await page.getByRole('button', { name: 'Save and continue' }).click();
             await page.getByRole('button', { name: 'Next question' }).click();
-            await page.getByText('Practice complete', { exact: true }).waitFor();
+            await page.getByRole('heading', { name: 'Practice complete' }).waitFor();
 
             await page.goto(`${base}#/saved`, { waitUntil: 'networkidle' });
             await page.getByRole('heading', { level: 1, name: 'Saved sessions' }).waitFor();
