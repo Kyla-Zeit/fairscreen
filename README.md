@@ -123,18 +123,18 @@ Browser smoke tests include axe accessibility scans and 320px viewport coverage 
 
 ## Tech stack
 
-| Area | Implementation |
-| --- | --- |
-| UI | React 19 · TypeScript · React Router |
-| Build | Vite 8 · Tailwind CSS 4 |
-| Validation | Zod |
-| Persistence | IndexedDB |
-| Local document import | PDF.js · Mammoth |
-| Optional video analysis | MediaPipe Tasks Vision · Web Worker |
-| Browser media | MediaDevices · MediaRecorder · Web Audio · Web Speech |
-| Unit/component testing | Vitest · React Testing Library |
-| Browser/accessibility testing | Playwright · axe-core |
-| Delivery | GitHub Actions · GitHub Pages |
+| Area                          | Implementation                                        |
+| ----------------------------- | ----------------------------------------------------- |
+| UI                            | React 19 · TypeScript · React Router                  |
+| Build                         | Vite 8 · Tailwind CSS 4                               |
+| Validation                    | Zod                                                   |
+| Persistence                   | IndexedDB                                             |
+| Local document import         | PDF.js · Mammoth                                      |
+| Optional video analysis       | MediaPipe Tasks Vision · Web Worker                   |
+| Browser media                 | MediaDevices · MediaRecorder · Web Audio · Web Speech |
+| Unit/component testing        | Vitest · React Testing Library                        |
+| Browser/accessibility testing | Playwright · axe-core                                 |
+| Delivery                      | GitHub Actions · GitHub Pages                         |
 
 ## Quality and CI
 
