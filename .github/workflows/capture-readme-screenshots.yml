@@ -25,28 +25,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build FairScreen
-        run: npm run build
-
-      - name: Start production preview
-        run: |
-          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/fairscreen-preview.log 2>&1 &
-          echo $! > /tmp/fairscreen-preview.pid
-          for i in {1..60}; do
-            if curl -fsS http://127.0.0.1:4173/fairscreen/ > /dev/null; then
-              exit 0
-            fi
-            sleep 2
-          done
-          cat /tmp/fairscreen-preview.log
-          exit 1
-
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
       - name: Capture real application screens
         env:
-          APP_URL: http://127.0.0.1:4173/fairscreen/
+          APP_URL: https://kyla-zeit.github.io/fairscreen/
         run: |
           mkdir -p docs/assets
           cat > /tmp/capture-fairscreen.cjs <<'EOF'
@@ -60,9 +44,11 @@ jobs:
             const out = process.env.GITHUB_WORKSPACE;
 
             await page.goto(base, { waitUntil: 'networkidle' });
+            await page.getByRole('heading', { level: 1, name: 'Practice the interview. Question the scoring.' }).waitFor();
             await page.screenshot({ path: path.join(out, 'docs/assets/home.png'), fullPage: false });
 
             await page.goto(`${base}#/interviews/new`, { waitUntil: 'networkidle' });
+            await page.getByRole('heading', { level: 1, name: 'Practice setup' }).waitFor();
             await page.getByLabel(/Job title/).fill('Full Stack Developer');
             await page.getByLabel('Company name').fill('Northstar Labs');
             await page.getByRole('spinbutton', { name: 'Questions' }).fill('1');
