@@ -177,8 +177,14 @@ export function SetupPage() {
 
     const startedDraft = withFreshSessionSeed(finalDraft);
     replaceDraft(startedDraft);
+    // "Start without camera or microphone" means exactly that: go straight
+    // to practice instead of landing on device diagnostics the user just
+    // opted out of. Device review remains available via the other path.
     void navigate(
-      interviewSessionPath(createSessionIdFromDraft(startedDraft), "devices"),
+      interviewSessionPath(
+        createSessionIdFromDraft(startedDraft),
+        path === "no-media" ? "practice" : "devices",
+      ),
     );
   }
 
@@ -758,7 +764,9 @@ export function SetupPage() {
               <div className="action-row">
                 <Button
                   disabled={
-                    !safeJobPostingUrl || jobImportState.status === "loading"
+                    importJobPosting.available === false ||
+                    !safeJobPostingUrl ||
+                    jobImportState.status === "loading"
                   }
                   onClick={() => void importCurrentJobPosting()}
                   type="button"
@@ -784,6 +792,13 @@ export function SetupPage() {
                   Paste job description instead
                 </Button>
               </div>
+              {importJobPosting.available === false ? (
+                <p className="field-help">
+                  Job-posting import is not available in this local build, and
+                  nothing is sent anywhere. Open the posting, copy the
+                  description, and paste it below.
+                </p>
+              ) : null}
               {jobImportState.message ? (
                 <Status
                   tone={jobImportState.status === "error" ? "warning" : "info"}
@@ -813,6 +828,7 @@ export function SetupPage() {
               value={draft.jobDescription}
             />
             <CompanyResearchPanel
+              available={companyResearch.available !== false}
               onAcceptConsent={() => void acceptResearchConsentAndRun()}
               onDelete={deleteCompanyResearch}
               onRefresh={() => void runCompanyResearch()}
@@ -1626,6 +1642,7 @@ function JobPostingImportReviewPanel({
 }
 
 function CompanyResearchPanel({
+  available,
   canResearch,
   onAcceptConsent,
   onDelete,
@@ -1636,6 +1653,7 @@ function CompanyResearchPanel({
   research,
   state,
 }: {
+  readonly available: boolean;
   readonly canResearch: boolean;
   readonly onAcceptConsent: () => void;
   readonly onDelete: () => void;
@@ -1654,13 +1672,14 @@ function CompanyResearchPanel({
       <div className="form-section__heading">
         <h3 id="company-research-title">Company research</h3>
         <p>
-          Optional. Local practice still works without internet-connected
-          research.
+          {available
+            ? "Optional. Local practice still works without internet-connected research."
+            : "Not available in this local build. No company information is sent anywhere, and local practice works without research. Add the job description and résumé context yourself instead."}
         </p>
       </div>
       <div className="action-row">
         <Button
-          disabled={!canResearch || state.status === "loading"}
+          disabled={!available || !canResearch || state.status === "loading"}
           onClick={onRequest}
           type="button"
           variant="secondary"
@@ -1669,7 +1688,12 @@ function CompanyResearchPanel({
         </Button>
         {research ? (
           <>
-            <Button onClick={onRefresh} type="button" variant="quiet">
+            <Button
+              disabled={!available}
+              onClick={onRefresh}
+              type="button"
+              variant="quiet"
+            >
               Refresh research
             </Button>
             <Button onClick={onDelete} type="button" variant="quiet">
@@ -1678,7 +1702,7 @@ function CompanyResearchPanel({
           </>
         ) : null}
       </div>
-      {!canResearch ? (
+      {available && !canResearch ? (
         <p className="field-help">
           Enter a company name, company website, or job posting URL to enable
           research.

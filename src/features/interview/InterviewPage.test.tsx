@@ -295,12 +295,14 @@ describe("InterviewPage", () => {
 
   it("supports preview visibility and global media stop controls", async () => {
     const user = userEvent.setup();
-    renderInterview();
+    renderInterview({ ...draftWithQuestions(), cameraRequested: true });
 
     await user.click(screen.getByRole("button", { name: "Hide my preview" }));
     expect(screen.getByText("Preview hidden")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Show my preview" }));
-    expect(screen.getByText("No camera selected")).toBeInTheDocument();
+    expect(
+      screen.getByText("Camera starts when you answer"),
+    ).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Stop media" }));
     expect(await screen.findByText("Media stopped.")).toBeInTheDocument();
@@ -374,7 +376,10 @@ describe("InterviewPage", () => {
     ).not.toBeInTheDocument();
     expect(screen.getByText("No microphone active.")).toBeInTheDocument();
     expect(screen.getByText("Recording off.")).toBeInTheDocument();
-    expect(screen.getByLabelText("Timer")).toHaveTextContent("No countdown");
+    expect(screen.getByLabelText("Timer")).toHaveTextContent("Flexible target");
+    expect(screen.getByLabelText("Timer")).toHaveTextContent(
+      "60s preparation, 120s answer",
+    );
   });
 
   it("starts another identical job title as a fresh session with current media settings", async () => {
@@ -426,7 +431,10 @@ describe("InterviewPage", () => {
         name: "Start without camera or microphone",
       }),
     );
-    await user.click(screen.getByRole("button", { name: "Begin practice" }));
+    // No-media start goes straight to practice: no device review step.
+    expect(
+      screen.queryByRole("button", { name: "Begin practice" }),
+    ).not.toBeInTheDocument();
 
     expect(
       await screen.findByRole("heading", {

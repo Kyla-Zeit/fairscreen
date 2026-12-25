@@ -1923,10 +1923,22 @@ export function InterviewPage() {
                 </Status>
               ) : null}
             </div>
-          ) : (
+          ) : machine.settings.timingMode === "untimed" ? (
             <div className="timer-panel" aria-label="Timer">
               <p>Untimed</p>
               <strong>No countdown</strong>
+            </div>
+          ) : (
+            <div className="timer-panel" aria-label="Timer">
+              <p>{timingModeLabel(machine.settings.timingMode)}</p>
+              <strong>
+                {Math.round(machine.settings.preparationTimeMs / 1000)}s
+                preparation, {Math.round(machine.settings.answerTimeMs / 1000)}s
+                answer
+              </strong>
+              <p className="field-help">
+                The timer starts when you begin preparation or answering.
+              </p>
             </div>
           )}
 
@@ -2052,76 +2064,76 @@ export function InterviewPage() {
         </section>
 
         <aside className="interview-side" aria-label="Preview and attempts">
-          <section className="preview-card" aria-labelledby="preview-title">
-            <div className="section-heading">
-              <h2 id="preview-title">Preview</h2>
-              <p>
-                Camera preview appears only while answering when camera is
-                selected.
-              </p>
-            </div>
-            <div className="interview-preview">
-              <video
-                aria-hidden={
-                  machine.previewHidden || !machine.settings.cameraRequested
-                }
-                autoPlay
-                className={[
-                  "interview-preview__video",
-                  mirrorPreview ? "mirror" : "",
-                  machine.previewHidden ? "is-hidden" : "",
-                ]
-                  .filter(Boolean)
-                  .join(" ")}
-                muted
-                playsInline
-                ref={videoRef}
-              />
-              {machine.previewHidden ? (
-                <div className="interview-preview__overlay">
-                  <EyeOff aria-hidden="true" size={32} />
-                  <p>Preview hidden</p>
-                </div>
-              ) : cameraUi.status === "active" ? null : (
-                <div className="interview-preview__overlay">
-                  <Video aria-hidden="true" size={32} />
-                  <p>
-                    {machine.settings.cameraRequested
-                      ? "Camera starts when you answer"
-                      : "No camera selected"}
-                  </p>
-                </div>
-              )}
-            </div>
-            <div className="preview-controls">
-              <Button
-                icon={
-                  machine.previewHidden ? (
-                    <Eye aria-hidden="true" size={18} />
-                  ) : (
-                    <EyeOff aria-hidden="true" size={18} />
-                  )
-                }
-                onClick={() => {
-                  dispatch({ type: "TOGGLE_PREVIEW" });
-                }}
-                type="button"
-                variant="secondary"
-              >
-                {machine.previewHidden ? "Show my preview" : "Hide my preview"}
-              </Button>
-              <label className="check-control">
-                <input
-                  checked={mirrorPreview}
-                  onChange={(event) => {
-                    setMirrorPreview(event.target.checked);
-                  }}
-                  type="checkbox"
+          {machine.settings.cameraRequested ? (
+            <section className="preview-card" aria-labelledby="preview-title">
+              <div className="section-heading">
+                <h2 id="preview-title">Preview</h2>
+                <p>
+                  Camera preview appears only while answering when camera is
+                  selected.
+                </p>
+              </div>
+              <div className="interview-preview">
+                <video
+                  aria-hidden={
+                    machine.previewHidden || !machine.settings.cameraRequested
+                  }
+                  autoPlay
+                  className={[
+                    "interview-preview__video",
+                    mirrorPreview ? "mirror" : "",
+                    machine.previewHidden ? "is-hidden" : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" ")}
+                  muted
+                  playsInline
+                  ref={videoRef}
                 />
-                <span>Mirror preview</span>
-              </label>
-            </div>
-          </section>
+                {machine.previewHidden ? (
+                  <div className="interview-preview__overlay">
+                    <EyeOff aria-hidden="true" size={32} />
+                    <p>Preview hidden</p>
+                  </div>
+                ) : cameraUi.status === "active" ? null : (
+                  <div className="interview-preview__overlay">
+                    <Video aria-hidden="true" size={32} />
+                    <p>Camera starts when you answer</p>
+                  </div>
+                )}
+              </div>
+              <div className="preview-controls">
+                <Button
+                  icon={
+                    machine.previewHidden ? (
+                      <Eye aria-hidden="true" size={18} />
+                    ) : (
+                      <EyeOff aria-hidden="true" size={18} />
+                    )
+                  }
+                  onClick={() => {
+                    dispatch({ type: "TOGGLE_PREVIEW" });
+                  }}
+                  type="button"
+                  variant="secondary"
+                >
+                  {machine.previewHidden
+                    ? "Show my preview"
+                    : "Hide my preview"}
+                </Button>
+                <label className="check-control">
+                  <input
+                    checked={mirrorPreview}
+                    onChange={(event) => {
+                      setMirrorPreview(event.target.checked);
+                    }}
+                    type="checkbox"
+                  />
+                  <span>Mirror preview</span>
+                </label>
+              </div>
+            </section>
+          ) : null}
 
           <AttemptSelector
             attempts={attempts}

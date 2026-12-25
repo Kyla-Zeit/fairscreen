@@ -16,7 +16,7 @@ import { LinkButton } from "../shared/components/LinkButton";
 import { PageContainer } from "../shared/components/PageContainer";
 
 const leadCopy =
-  "FairScreen helps you practice automated interviews and strengthen the substance of your answers. It can describe certain video-call conditions, but it never treats gaze, expression, movement, or speaking style as evidence of confidence, honesty, personality, or competence.";
+  "FairScreen helps you practise for automated interviews and strengthen the substance of your answers. It can describe certain video-call conditions, but it never treats gaze, expression, movement, or speaking style as evidence of confidence, honesty, personality, or competence.";
 
 const localFirstCopy =
   "Your video is not uploaded to FairScreen. Camera analysis runs in your browser, frame-level landmarks are discarded, and recordings are saved only when you choose. Browser speech recognition may use a vendor service; FairScreen asks before using it.";
@@ -43,7 +43,7 @@ const workflowSteps = [
   },
   {
     icon: <TimerReset aria-hidden="true" size={24} />,
-    title: "Practice your answers",
+    title: "Practise your answers",
     text: "Use typed answers, a microphone, a camera, or neither device. Missing media is a supported path, not a failure.",
   },
   {
@@ -53,7 +53,7 @@ const workflowSteps = [
   },
   {
     icon: <FileText aria-hidden="true" size={24} />,
-    title: "Save and practice again",
+    title: "Save and practise again",
     text: "Keep completed and unfinished sessions locally, review your reports, and repeat questions when you are ready.",
   },
 ];
@@ -178,7 +178,7 @@ export function HomePage() {
             <ShieldCheck aria-hidden="true" size={24} />
           </div>
           <div>
-            <h2 id="local-first">Local-first privacy banner</h2>
+            <h2 id="local-first">Your video stays in your browser</h2>
             <p>{localFirstCopy}</p>
           </div>
         </section>

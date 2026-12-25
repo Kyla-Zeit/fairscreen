@@ -498,7 +498,7 @@ test("M08 camera journey lazy-loads the real production video worker", async ({
   expect(Array.from(externalRequests)).toEqual([]);
 });
 
-test("M08.3 job context keeps sticky navigation and makes no external request before research activation", async ({
+test("M08.3 job context keeps sticky navigation, makes no external request, and disables unconfigured research", async ({
   page,
 }) => {
   const externalRequests = new Set<string>();
@@ -528,8 +528,13 @@ test("M08.3 job context keeps sticky navigation and makes no external request be
   expect(headerPosition).toBe("sticky");
   expect([...externalRequests]).toEqual([]);
 
-  await page.getByRole("button", { name: "Research company" }).click();
-  await expect(page.getByText("Research consent")).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Research company" }),
+  ).toBeDisabled();
+  await expect(
+    page.getByText(/No company information is sent anywhere/),
+  ).toBeVisible();
+  await expect(page.getByText("Research consent")).toHaveCount(0);
   expect([...externalRequests]).toEqual([]);
 });
 
