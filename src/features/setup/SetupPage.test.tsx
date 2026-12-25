@@ -16,7 +16,11 @@ import { createUnknownCapabilityReport } from "../../infrastructure/browser/capa
 import { createUnavailableTranscriptionProvider } from "../../infrastructure/browser/speechRecognition";
 import { createDeterministicAnswerAnalyzer } from "../analysis/DeterministicAnswerAnalyzer";
 import { QuestionProviderProvider } from "../questions/QuestionProviderContext";
-import type { CompanyResearchSnapshot } from "./jobContext";
+import {
+  createUnavailableCompanyResearchProvider,
+  createUnavailableJobPostingImportService,
+  type CompanyResearchSnapshot,
+} from "./jobContext";
 import { SetupDraftProvider } from "./SetupDraftProvider";
 import { SetupPage } from "./SetupPage";
 import { createDefaultSetupDraft, type SetupDraft } from "./setupDraft";
@@ -443,6 +447,37 @@ describe("SetupPage job context and company research", () => {
     expect(screen.getByLabelText("Company website URL")).toHaveValue(
       webUrl("labs.example/"),
     );
+  });
+
+  it("disables research and job-posting import honestly when no provider is configured", async () => {
+    const user = userEvent.setup();
+    renderSetupPage({
+      services: createBrowserServices({
+        companyResearch: createUnavailableCompanyResearchProvider(),
+        importJobPosting: createUnavailableJobPostingImportService(),
+      }),
+    });
+
+    await user.type(screen.getByLabelText(/Job title/), "Product analyst");
+    await user.type(screen.getByLabelText("Company name"), "Example Co");
+    await user.type(
+      screen.getByLabelText("Job posting URL"),
+      webUrl("example.com/jobs/123"),
+    );
+
+    expect(
+      screen.getByRole("button", { name: "Research company" }),
+    ).toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: "Import job posting" }),
+    ).toBeDisabled();
+    expect(
+      screen.getByText(/No company information is sent anywhere/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Job-posting import is not available in this local/),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Research consent")).not.toBeInTheDocument();
   });
 
   it("feeds included research practice questions into local generation", async () => {

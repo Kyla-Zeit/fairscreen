@@ -47,9 +47,14 @@ export type JobPostingImportResult =
       };
     };
 
-export type JobPostingImportService = (
-  request: JobPostingImportRequest,
-) => Promise<JobPostingImportResult>;
+export interface JobPostingImportService {
+  (request: JobPostingImportRequest): Promise<JobPostingImportResult>;
+  /**
+   * False when no retrieval provider is configured in this build. The UI
+   * must say so plainly and must not imply anything will be sent anywhere.
+   */
+  readonly available?: boolean;
+}
 
 export interface CompanyResearchCandidate {
   readonly id: string;
@@ -127,11 +132,16 @@ export type CompanyResearchResult =
 
 export interface CompanyResearchProvider {
   readonly providerId: string;
+  /**
+   * False when no research provider is configured in this build. The UI
+   * must say so plainly and must not ask for consent to send data.
+   */
+  readonly available?: boolean;
   research(request: CompanyResearchRequest): Promise<CompanyResearchResult>;
 }
 
 export function createUnavailableJobPostingImportService(): JobPostingImportService {
-  return (request) =>
+  const service: JobPostingImportService = (request) =>
     Promise.resolve({
       ok: false,
       error: {
@@ -141,11 +151,13 @@ export function createUnavailableJobPostingImportService(): JobPostingImportServ
         retrievedAt: request.requestedAt,
       },
     });
+  return Object.assign(service, { available: false as const });
 }
 
 export function createUnavailableCompanyResearchProvider(): CompanyResearchProvider {
   return {
     providerId: "company-research-unavailable",
+    available: false,
     research() {
       return Promise.resolve({
         ok: false,

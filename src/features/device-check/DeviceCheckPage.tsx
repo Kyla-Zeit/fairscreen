@@ -402,8 +402,9 @@ export function DeviceCheckPage() {
         <p>{selectedMediaSummary}.</p>
         {draft.storageMode === "ephemeral" ? (
           <p>
-            Ephemeral mode is active for this setup because persistent local
-            storage is unavailable or has not been confirmed.
+            This session will not be saved on this device, because persistent
+            local storage is unavailable or has not been confirmed. Export
+            anything you want to keep before you finish.
           </p>
         ) : null}
       </Notice>
@@ -431,7 +432,8 @@ export function DeviceCheckPage() {
           ) : null}
           {reportState === "failed" ? (
             <Status tone="warning">
-              Support could not be checked. Ephemeral mode is available.
+              Support could not be checked. You can still practise, and you can
+              continue without saving on this device.
             </Status>
           ) : null}
         </div>
@@ -480,7 +482,7 @@ export function DeviceCheckPage() {
             type="button"
             variant="secondary"
           >
-            Use ephemeral mode
+            Continue without saving on this device
           </Button>
         ) : null}
       </section>
@@ -766,7 +768,7 @@ function speechCapabilityToDetail(status: CapabilityStatus): CapabilityDetail {
 
 function supportStatusLabel(status: CapabilityStatus): string {
   if (status === "unknown") {
-    return "Unknown";
+    return "Not checked yet";
   }
 
   return capabilityStatusLabel(status);

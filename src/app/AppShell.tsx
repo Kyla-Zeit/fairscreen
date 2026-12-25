@@ -144,11 +144,7 @@ export function AppShell({ children }: AppShellProps) {
         <PageContainer className="site-footer__inner">
           <div className="site-footer__statement">
             <p>FairScreen is practice software, not an employer assessment.</p>
-            <p>
-              Local-first static app. Specification{" "}
-              {publicAppConfig.specVersion}. Version{" "}
-              {publicAppConfig.appVersion}.
-            </p>
+            <p>Local-first static app. Version {publicAppConfig.appVersion}.</p>
           </div>
           <nav aria-label="Footer" className="footer-links">
             <Link to="/privacy">Privacy</Link>

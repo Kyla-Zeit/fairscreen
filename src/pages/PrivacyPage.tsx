@@ -67,6 +67,16 @@ const lifecycleRows = [
     deletion: "Deletes with the session or all-data action.",
   },
   {
+    data: "Company research and job-posting import",
+    trigger:
+      "Not available in this local build, so nothing is triggered and nothing is sent. The setup page says so and disables those actions.",
+    processing:
+      "If a future build configures a research or retrieval provider, FairScreen must ask first and may send only the company name, company website, job title, and job-posting URL. Résumé text, answers, transcripts, recordings, notes, camera data, and saved sessions are never part of that request.",
+    stored: "Nothing in this build.",
+    export: "Nothing in this build.",
+    deletion: "Nothing to delete in this build.",
+  },
+  {
     data: "Capability and device preferences",
     trigger: "Capability scan or an explicit remembered-device choice.",
     processing: "Used to explain fallbacks.",
@@ -154,8 +164,8 @@ export function PrivacyPage() {
           <h2 id="data-lifecycle">Plain-language handling table</h2>
           <p>
             Practice workflows save local records only after user action. These
-            rows describe the required handling as each workflow becomes
-            available.
+            rows describe how the current build handles each data type,
+            including the two optional services that are not configured in it.
           </p>
         </div>
         <div

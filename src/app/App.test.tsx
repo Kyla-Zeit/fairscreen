@@ -144,7 +144,7 @@ describe("App shell", () => {
 
     expect(
       screen.getByText(
-        "FairScreen helps you practice automated interviews and strengthen the substance of your answers. It can describe certain video-call conditions, but it never treats gaze, expression, movement, or speaking style as evidence of confidence, honesty, personality, or competence.",
+        "FairScreen helps you practise for automated interviews and strengthen the substance of your answers. It can describe certain video-call conditions, but it never treats gaze, expression, movement, or speaking style as evidence of confidence, honesty, personality, or competence.",
       ),
     ).toBeInTheDocument();
     expect(

@@ -51,7 +51,7 @@ Role / job context + optional résumé
 - Role- and context-aware practice setup
 - Local question generation from a deterministic template catalogue
 - Optional résumé import with local PDF, DOCX, and text extraction
-- Typed-answer mode with no microphone or camera required
+- Typed-answer mode with no microphone or camera required; “Start without camera or microphone” goes straight to practice and skips device review entirely
 - Optional microphone and camera workflows with explicit user control
 - Preparation and answer timers with accessibility alternatives
 - Multiple attempts and answer review before continuing
@@ -73,6 +73,10 @@ When enabled, FairScreen can use browser media APIs and an on-device MediaPipe F
 Those observations are deliberately separate from answer-content coaching. Raw frames and face landmarks are transient and are not part of the persistence model.
 
 Browser speech recognition is also optional. Depending on the browser, recognition may use a browser-vendor service, so FairScreen discloses that boundary before use and always provides a manual alternative.
+
+### What is not configured in this build
+
+Company research and job-posting import have provider interfaces in the code, but **no provider is configured in this build or in the live demo**. The setup page disables both actions and says so plainly; it does not ask for consent to send data, and no company name, website, job title, or posting URL is sent anywhere. Paste the job description yourself instead. If a future build configures a provider, the consent copy limits any request to the company name, company website, job title, and job-posting URL, and excludes résumé text, answers, transcripts, recordings, notes, camera data, and saved sessions.
 
 ## Responsible analysis boundaries
 
@@ -104,7 +108,9 @@ Browser and storage adapters
    └── Web Worker → MediaPipe, when explicitly enabled
 ```
 
-The MVP is a static application with **no FairScreen application server**. Practice sessions, reviewed transcripts, preferences, and explicitly saved recordings remain under the user's browser profile by default.
+The MVP is a static application with **no FairScreen application server**, no analytics, no advertising, no tracking pixels, no cookies, and no remote error reporting. Practice sessions, reviewed transcripts, preferences, and explicitly saved recordings remain under the user's browser profile by default. Browser storage is best-effort: it is not promised to be encrypted, permanent, or inaccessible to other people using the same browser profile or extensions.
+
+One build-time exception, for completeness: `npm run dev` and `npm run build` download the pinned MediaPipe Face Landmarker model from Google storage and verify its SHA-256 checksum before writing it into `public/mediapipe/models/`. That is a developer-machine download of a model file, not user data. At runtime the model and WASM are served from the FairScreen origin, and no frame, landmark, audio, or transcript is sent to Google or to any other third party by FairScreen. The only runtime exception is optional browser speech recognition, described above, which may use a browser-vendor service after disclosure.
 
 Key architectural constraints include:
 
@@ -164,12 +170,14 @@ The browser suite exercises production routes, focus management, responsive layo
 
 ## Run locally
 
-Use the Node version pinned in `.nvmrc`.
+Use the Node version pinned in `.nvmrc`. No API key, account, or environment variable is required; there is no `.env` file to configure. The first `npm run dev` or `npm run build` downloads the checksum-pinned MediaPipe model described above, so that first run needs internet access. After that, the built app runs as static files.
 
 ```bash
 npm ci
 npm run dev
 ```
+
+Prefer not to install anything? Use the [live demo](https://kyla-zeit.github.io/fairscreen/) — it is the same static build, and your practice data stays in your own browser profile.
 
 For the full repository quality gate:
 
