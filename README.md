@@ -8,6 +8,20 @@ Users can prepare from role and job context, practise with typed or recorded ans
 
 [**Open the live demo**](https://kyla-zeit.github.io/fairscreen/) · [Privacy & responsible AI](docs/spec/07_FairScreen_Privacy_and_Responsible_AI.md) · [Technical architecture](docs/spec/04_FairScreen_Technical_Architecture.md)
 
+## Try it live
+
+**[Open FairScreen in your browser](https://kyla-zeit.github.io/fairscreen/)** — no download, account, API key, or install is needed. FairScreen runs locally in your browser, and your practice data stays in your browser profile. Optional browser speech recognition may use a browser-vendor service; FairScreen discloses that in the app before use, and manual transcripts are always available.
+
+## Download for Windows (offline)
+
+**[Download FairScreen for Windows (latest release)](https://github.com/Kyla-Zeit/fairscreen/releases/latest)**
+
+1. Download `FairScreen-Windows.zip` from the latest release.
+2. Unzip it anywhere, keeping all of the files together in one folder.
+3. Double-click `START-FairScreen.bat` — your browser opens `http://localhost:5081/fairscreen/`.
+
+No Node, Python, administrator rights, or API key is needed. Saved sessions are stored per address, so sessions from the live demo will not appear in the local copy; use Export JSON to move them.
+
 ## Screenshots
 
 ![FairScreen home](docs/assets/home.png)
