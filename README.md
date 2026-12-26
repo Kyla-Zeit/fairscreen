@@ -24,8 +24,6 @@ No Node, Python, administrator rights, or API key is needed. Saved sessions are 
 
 ## Screenshots
 
-Screenshots predate the current build and may show minor wording differences from the live demo.
-
 ![FairScreen home](docs/assets/home.png)
 
 **Home** — the product explains what it measures, what remains optional, and which inferences FairScreen deliberately refuses to make.
